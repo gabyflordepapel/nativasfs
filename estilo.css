@@ -1,0 +1,181 @@
+/* ===== Álbum de plantas nativas — hoja de estilo =====
+   Los colores y fuentes están agrupados acá arriba para cambiarlos fácil. */
+:root {
+  --fondo: #f5f1e8;
+  --fondo-tarjeta: #ffffff;
+  --texto: #2e3528;
+  --texto-suave: #6b6f5f;
+  --acento: #5b7a3a;
+  --borde: #e2dccd;
+  --exotica: #9a5b2e;          /* color de aviso para especies exóticas */
+  --fondo-exoticas: #ece5d6;
+  --fuente-titulos: Georgia, "Times New Roman", serif;
+  --fuente-texto: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  --ancho: 1200px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  font-size: 17px;
+  line-height: 1.6;
+}
+a { color: var(--acento); }
+img { display: block; max-width: 100%; }
+main { max-width: var(--ancho); margin: 0 auto; padding: 0 20px; }
+
+/* ---------- cabecera del índice ---------- */
+.cabecera { text-align: center; padding: 56px 20px 24px; }
+.cabecera h1 {
+  font-family: var(--fuente-titulos);
+  font-weight: normal;
+  font-size: clamp(1.9rem, 5vw, 3.2rem);
+  line-height: 1.15;
+  margin: 0 auto;
+  max-width: 18em;
+  text-wrap: balance;
+}
+.subtitulo {
+  margin: 12px 0 0;
+  color: var(--texto-suave);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-size: .8rem;
+}
+.introduccion { max-width: 42em; margin: 0 auto; text-align: center; }
+.cantidad { text-align: center; color: var(--texto-suave); font-size: .9rem; margin: 8px 0 24px; }
+
+/* ---------- catálogo de recuadros ---------- */
+.catalogo {
+  list-style: none; margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 22px;
+}
+.tarjeta a {
+  display: block; height: 100%;
+  background: var(--fondo-tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  overflow: hidden;
+  color: inherit; text-decoration: none;
+  transition: transform .2s, box-shadow .2s;
+}
+.tarjeta a:hover, .tarjeta a:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(46, 53, 40, .15);
+}
+.tarjeta img, .sin-foto {
+  width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+}
+.sin-foto {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--borde); color: var(--texto-suave); font-size: .9rem;
+}
+.rotulo { display: block; padding: 12px 14px 14px; }
+.rotulo .nombre { display: block; font-family: var(--fuente-titulos); font-size: 1.15rem; line-height: 1.25; }
+.rotulo .cientifico { display: block; font-style: italic; color: var(--texto-suave); font-size: .88rem; margin-top: 2px; }
+.vacio { color: var(--texto-suave); text-align: center; grid-column: 1 / -1; }
+
+/* ---------- sección de exóticas ---------- */
+.enlace-seccion { margin: 14px 0 0; font-size: .9rem; }
+.enlace-seccion a { color: var(--exotica); text-decoration: none; }
+.enlace-seccion a:hover { text-decoration: underline; }
+.seccion-exoticas {
+  margin: 64px -20px 0; padding: 40px 20px 44px;
+  background: var(--fondo-exoticas);
+  border-radius: 14px;
+  scroll-margin-top: 16px;
+}
+.seccion-exoticas h2 {
+  font-family: var(--fuente-titulos); font-weight: normal;
+  font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.2;
+  text-align: center; margin: 0 0 10px; color: var(--exotica);
+}
+.seccion-exoticas .introduccion { color: var(--texto-suave); font-size: .95rem; }
+.seccion-exoticas .tarjeta a { border-top: 4px solid var(--exotica); }
+.etiqueta-exotica {
+  display: inline-block; margin: 6px 0 0; padding: 3px 12px;
+  border-radius: 999px; background: var(--exotica); color: #fff;
+  font-size: .8rem; letter-spacing: .03em;
+}
+
+/* ---------- página de planta ---------- */
+.barra { max-width: var(--ancho); margin: 0 auto; padding: 18px 20px; }
+.volver { text-decoration: none; font-size: .95rem; }
+article h1 {
+  font-family: var(--fuente-titulos); font-weight: normal;
+  font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.15;
+  margin: 10px 0 0;
+}
+article .cientifico { font-style: italic; color: var(--texto-suave); font-size: 1.15rem; margin: 4px 0 0; }
+.ficha {
+  display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px;
+  margin: 20px 0 0; font-size: .93rem;
+}
+.ficha dt { color: var(--texto-suave); }
+.ficha dd { margin: 0; }
+.descripcion { max-width: 44em; margin-top: 18px; }
+.galeria {
+  margin: 28px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.galeria figure { margin: 0; }
+.galeria a { display: block; border-radius: 8px; overflow: hidden; }
+.galeria img {
+  width: 100%; aspect-ratio: 3 / 4; object-fit: cover;
+  transition: transform .3s;
+}
+.galeria a:hover img { transform: scale(1.03); }
+.galeria figcaption { font-size: .88rem; color: var(--texto-suave); margin-top: 6px; }
+.vecinas {
+  display: flex; justify-content: space-between; gap: 16px;
+  margin: 40px 0 0; padding-top: 18px; border-top: 1px solid var(--borde);
+}
+.vecinas a { text-decoration: none; }
+
+/* ---------- pie ---------- */
+.pie { text-align: center; color: var(--texto-suave); font-size: .85rem; padding: 48px 20px 32px; }
+.pie p { margin: 2px 0; }
+
+/* ---------- visor de fotos a pantalla completa ---------- */
+.visor {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(15, 18, 12, .94);
+  display: flex; align-items: center; justify-content: center;
+  touch-action: pan-y pinch-zoom;
+}
+.visor[hidden] { display: none; }
+.visor img { max-width: 94vw; max-height: 86vh; object-fit: contain; border-radius: 4px; }
+.visor .leyenda {
+  position: absolute; bottom: 12px; left: 0; right: 0;
+  text-align: center; color: #ddd; font-size: .9rem; padding: 0 60px;
+}
+.visor button {
+  position: absolute; background: none; border: 0; color: #fff;
+  font-size: 2.4rem; line-height: 1; padding: 14px; cursor: pointer; opacity: .8;
+}
+.visor button:hover { opacity: 1; }
+.visor .cerrar { top: 4px; right: 8px; }
+.visor .prev { left: 4px; top: 50%; transform: translateY(-50%); }
+.visor .next { right: 4px; top: 50%; transform: translateY(-50%); }
+
+/* ---------- celulares ---------- */
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  main { padding: 0 12px; }
+  .cabecera { padding: 36px 16px 16px; }
+  .seccion-exoticas { margin: 48px -12px 0; padding: 28px 12px 32px; border-radius: 0; }
+  .catalogo { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .rotulo { padding: 8px 10px 10px; }
+  .rotulo .nombre { font-size: 1rem; }
+  .rotulo .cientifico { font-size: .8rem; }
+  .galeria { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .visor .prev, .visor .next { display: none; }  /* en el celular se desliza con el dedo */
+}
